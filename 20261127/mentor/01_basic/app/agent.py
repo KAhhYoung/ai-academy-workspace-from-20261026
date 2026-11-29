@@ -1,7 +1,8 @@
 """B-11/B-14: create_agent가 선택·실행·결과 메시지 반복을 관리한다."""
 from time import perf_counter
+from collections.abc import Callable
 from langchain.agents import create_agent
-from langchain.agents.middleware import wrap_model_call, ToolCallLimitMiddleware, ModelCallLimitMiddleware
+from langchain.agents.middleware import wrap_model_call, ToolCallLimitMiddleware, ModelCallLimitMiddleware, ModelRequest, ModelResponse
 from langchain.agents.structured_output import ProviderStrategy
 from langchain_openai import ChatOpenAI
 from app.services.errors import ServiceError,llm_error
@@ -61,10 +62,13 @@ class AgentService:
         
         # @wrap_model_call: LangChain 1.x의 에이전트 미들웨어 데코레이터. create_agent로 만든 에이전트가 모델(LLM)을 호출할 때마다 그 호출을 감싸서, 호출 전후에 원하는 처리를 끼워 넣을 수 있게 해 줍니다.
         @wrap_model_call
-        def measure_model(request,handler):
+        def measure_model(request: ModelRequest,handler: Callable[[ModelRequest], ModelResponse]) -> ModelResponse:
+            #  1.모델 호출 전 작업
             meter.reserve('model'); start=perf_counter()
             try:
-                response=handler(request)
+                response=handler(request)      # 2.실제 모델 호출
+
+                # 3.모델 호출 후 작업
                 for message in response.result:
                     if getattr(message,'type',None)=='ai':
                         meter.record('agent_model',start,getattr(message,'usage_metadata',None));break
