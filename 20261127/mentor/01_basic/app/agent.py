@@ -58,6 +58,8 @@ class AgentService:
         meter=meter or Meter(self.settings)
         question=request.question; category=request.category_code
         tools=[make_rag_tool(self.pipeline,self.settings,question,category,meter),make_db_tool(self.repo,question,meter)]
+        
+        # @wrap_model_call: LangChain 1.x의 에이전트 미들웨어 데코레이터. create_agent로 만든 에이전트가 모델(LLM)을 호출할 때마다 그 호출을 감싸서, 호출 전후에 원하는 처리를 끼워 넣을 수 있게 해 줍니다.
         @wrap_model_call
         def measure_model(request,handler):
             meter.reserve('model'); start=perf_counter()
