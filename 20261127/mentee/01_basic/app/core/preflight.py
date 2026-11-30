@@ -14,7 +14,7 @@ def preflight(settings, repo):
     db_schema = repo.preflight()
     if db_schema['eligible_vectors'] == 0:
         raise ServiceError('EMBEDDING_UNAVAILABLE')
-    if not settings.llm_configured():
+    if not settings.llm_configured:
         raise ServiceError('LLM_UNAVAILABLE')
 
     return {
