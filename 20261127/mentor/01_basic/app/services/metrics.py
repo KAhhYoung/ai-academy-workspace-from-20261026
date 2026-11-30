@@ -25,6 +25,7 @@ class Meter:
             # 호출 횟수 갱신                
             setattr(self,name,getattr(self,name)+1)
     def record(self, stage, start, usage=None):
+        # 단계별 소요 시간을 기록하고, 전달된 모델 토큰 사용량이 있으면 함께 저장한다.
         event={'stage':stage,'latency_ms':round((perf_counter()-start)*1000,3)}
         if usage is not None:
             event['usage']={k:v for k,v in usage.items() if k in ('input_tokens','output_tokens','total_tokens') and type(v) is int}
