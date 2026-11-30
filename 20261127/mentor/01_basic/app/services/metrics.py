@@ -15,12 +15,14 @@ class Meter:
         self.fatal=None
         self.debug=[]
     def reserve(self, kind):
+        # 최대 호출 횟수 제한을 초과했는지 검증
         with self.lock:
             name=kind+'_calls'
             maximum=getattr(self.settings,'max_'+name)
             if getattr(self,name)>=maximum:
                 self.fatal=ServiceError('EXECUTION_LIMIT',kind+'_limit')
                 raise self.fatal
+            # 호출 횟수 갱신                
             setattr(self,name,getattr(self,name)+1)
     def record(self, stage, start, usage=None):
         event={'stage':stage,'latency_ms':round((perf_counter()-start)*1000,3)}
