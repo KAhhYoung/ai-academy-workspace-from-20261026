@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>보고서 관리</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header>
+    <h1>보고서 관리</h1>
+    <p>Report Management · CRUD</p>
+  </header>
+
+  <form id="search-form" class="search-bar">
+    <label>
+      보고서 유형
+      <select id="search-category">
+        <option value="">전체 유형</option>
+      </select>
+    </label>
+    <label class="grow">
+      제목 검색
+      <input id="search-keyword" type="search" maxlength="100" placeholder="보고서 제목 입력">
+    </label>
+    <button type="submit">검색</button>
+    <button type="button" id="new-button">+ 등록</button>
+  </form>
+
+  <main>
+    <section class="panel">
+      <h2>보고서 목록</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr><th>ID</th><th>제목</th><th>유형</th><th>Rev.</th><th>보기</th></tr>
+          </thead>
+          <tbody id="report-rows"></tbody>
+        </table>
+      </div>
+      <div class="pager">
+        <button type="button" id="prev-button">이전</button>
+        <span id="page-info">- / -</span>
+        <button type="button" id="next-button">다음</button>
+      </div>
+    </section>
+
+    <section class="panel">
+      <h2 id="form-title">상세 / 등록 / 수정</h2>
+      <p id="empty-hint" class="hint">목록에서 '조회'를 누르거나 '+ 등록'을 눌러 주세요.</p>
+
+      <form id="report-form" novalidate hidden>
+        <p id="report-meta" class="meta"></p>
+
+        <div class="two-columns">
+          <label>
+            유형
+            <select id="category_code"></select>
+          </label>
+          <label>
+            제목
+            <input id="title" type="text" maxlength="170">
+          </label>
+        </div>
+        <label>
+          작성자
+          <input id="author" type="text" maxlength="100">
+        </label>
+        <label>
+          본문
+          <textarea id="content" rows="5" maxlength="20000"></textarea>
+        </label>
+        <label>
+          검색용 개요 (10자 이상)
+          <textarea id="overview" rows="2" maxlength="1000"></textarea>
+        </label>
+
+        <div id="detail-fields" class="two-columns"></div>
+
+        <div class="actions">
+          <button type="button" id="edit-button">수정</button>
+          <button type="button" id="delete-button">삭제</button>
+          <button type="submit" id="save-button">저장</button>
+          <button type="button" id="cancel-button">취소</button>
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <div id="status" class="status" role="status" aria-live="polite">상태 / 오류 메시지 표시 영역</div>
+
+  <script src="app.js"></script>
+</body>
+</html>
