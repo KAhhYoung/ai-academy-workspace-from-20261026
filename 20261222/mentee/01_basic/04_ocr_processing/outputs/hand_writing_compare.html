@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<title>OCR 비교 - hand_writing.jpg</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: "Malgun Gothic", sans-serif; background: #f3f4f6; color: #1f2937; }
+  header { padding: 12px 20px; background: #1f2937; color: #fff; font-size: 16px; }
+  header small { color: #9ca3af; margin-left: 10px; }
+  .wrap { display: flex; gap: 12px; padding: 12px; height: calc(100vh - 46px); }
+  .pane { flex: 1 1 50%; min-width: 0; background: #fff; border: 1px solid #d1d5db; border-radius: 6px; display: flex; flex-direction: column; }
+  .pane > h2 { margin: 0; padding: 8px 14px; font-size: 14px; border-bottom: 1px solid #e5e7eb; background: #f9fafb; border-radius: 6px 6px 0 0; }
+  .body { overflow: auto; padding: 12px; flex: 1; }
+  .body img { width: 100%; height: auto; display: block; }
+  mark { background: #fde68a; padding: 0 2px; border-radius: 2px; }
+  .legend { padding: 8px 14px; font-size: 12px; color: #6b7280; border-top: 1px solid #e5e7eb; }
+
+  /* markdown 보기 */
+  .md { padding: 16px 24px; font-size: 15px; line-height: 1.7; }
+  .md h1 { font-size: 24px; margin: 0 0 16px; padding-bottom: 8px; border-bottom: 1px solid #d1d5db; }
+  .md h2 { font-size: 19px; margin: 28px 0 12px; padding-bottom: 6px; border-bottom: 1px solid #e5e7eb; }
+  .md ol, .md ul { margin: 8px 0; padding-left: 26px; }
+  .md li { margin: 3px 0; }
+  .md p { margin: 10px 0; }
+  .md table { border-collapse: collapse; width: 100%; margin: 12px 0; }
+  .md th, .md td { border: 1px solid #d1d5db; padding: 7px 12px; text-align: left; vertical-align: middle; }
+  .md th { background: #f3f4f6; }
+  .md td.side { font-weight: 600; background: #fafafa; text-align: center; }
+  .md hr { border: 0; border-top: 1px solid #e5e7eb; margin: 24px 0 12px; }
+  .md .footer { color: #6b7280; font-size: 13px; text-align: center; }
+  .md .flow { background: #f9fafb; border: 1px solid #e5e7eb; border-radius: 4px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<header>OCR 결과 비교 <small>hand_writing.jpg</small></header>
+<div class="wrap">
+  <section class="pane">
+    <h2>원본 이미지</h2>
+    <div class="body">
+      <img src="../../../../practice_data/documents/ocr/hand_writing.jpg" alt="손글씨 원본">
+    </div>
+  </section>
+  <section class="pane">
+    <h2>OCR 결과 (Markdown 보기)</h2>
+    <div class="body md">
+      <h1>Ⅲ. 서버리스 컴퓨팅 도입시 고려사항</h1>
+
+      <h2>가. 서버리스 적용 적합성 고려</h2>
+      <p class="flow">① 서버리스 도입 검토 &nbsp;→&nbsp; ② 요구사항 분석 / 현황 분석 &nbsp;→&nbsp; ③ 적합성 판단</p>
+      <p><strong>단계:</strong> 계획, 검토 &nbsp;↔&nbsp; 분석, 설계, 수립 &nbsp;↔&nbsp; 확정</p>
+
+      <h2><mark>나</mark>. 도입시 주요 고려 사항</h2>
+      <table>
+        <thead>
+          <tr><th>측면</th><th>고려 사항</th><th>설명</th></tr>
+        </thead>
+        <tbody>
+          <tr><td class="side" rowspan="4">설계<br>아키텍처<br>측면</td><td><mark>설계 변경 용이성</mark></td><td>Architecture</td></tr>
+          <tr><td>Event 처리</td><td>상황 처리</td></tr>
+          <tr><td>API 처리</td><td>API 분리</td></tr>
+          <tr><td>File System</td><td>파일 처리</td></tr>
+
+          <tr><td class="side" rowspan="4">성능<br>확장성<br>측면</td><td>변동 부하</td><td><mark>주문은 변동</mark></td></tr>
+          <tr><td>Cold start</td><td>초기 실행 지연</td></tr>
+          <tr><td>Memory</td><td>기억 장치</td></tr>
+          <tr><td>Scaling limit</td><td>스케일링 한계</td></tr>
+
+          <tr><td class="side" rowspan="4">보안<br>규제 측면</td><td>ISO 27010</td><td><mark>Cloud</mark> 설계</td></tr>
+          <tr><td>ISO 27017</td><td><mark>Cloud</mark> 정보보안</td></tr>
+          <tr><td>ISO 27018</td><td><mark>Cloud</mark> 보안</td></tr>
+          <tr><td><mark>소버린 이전 가능성</mark></td><td>데이터 주권</td></tr>
+        </tbody>
+      </table>
+
+      <hr>
+      <p class="footer">HRDK 한국산업인력공단 (Human Resources Development Service of Korea)</p>
+    </div>
+    <div class="legend"><mark>노란색</mark> = 손글씨가 불분명해 확신이 낮은 부분</div>
+    <div class="legend"><strong>사용모델: Claude Fable 5.2(claude-fable-5-2).</strong> Tesseract나 EasyOCR 같은 OCR 엔진을 돌린 것이 아니라서 글자별 신뢰도 점수나 좌표 정보는 없고, 노란색으로 표시한 "확신 낮음"도 제가 판단해 붙인 것입니다.</div>
+  </section>
+</div>
+</body>
+</html>
