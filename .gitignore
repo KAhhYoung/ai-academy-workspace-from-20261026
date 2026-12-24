@@ -172,3 +172,6 @@ poetry.toml
 
 # LSP config files
 pyrightconfig.json
+
+# GitHub 100MB limit
+/20261224/mentor/demos/ReportAgent-s00-v2.zip
