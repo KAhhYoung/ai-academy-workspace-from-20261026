@@ -17,7 +17,7 @@ Z = X @ W1.T + b1
 # 할 일  네 입력의 가중합 Z에 torch.relu를 적용해 대문자 H에 저장하세요.
 # 힌트   한 행씩 반복할 필요 없이 [4, 2] 텐서 전체를 넘깁니다.
 # 확인   첫 행과 마지막 행은 [0, 0]입니다. 두 값이 다르면 한 뉴런만 1입니다.
-raise NotImplementedError("TODO 20261228-B-02-01 · 두 은닉 뉴런 켜기 — 이 줄 전체를 바꾸세요.")
+H = torch.relu(Z)
 score = H @ W2.T + b2
 pred = (score[:, 0] > 0).long()
 print("Z", Z.tolist())
